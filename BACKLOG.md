@@ -7,7 +7,8 @@ Pending items that must not get lost between sessions. Never delete a line: move
 - Run `agent/agent.py --ask` once with a real key, then the first scored evals (context A/B, skill triggers, answer quality).
 - Connect a real MCP client to `mcp_server/server.py`.
 - Confirm the funnel-review thresholds and owner teams (currently accepted assumptions, see `memory/decisions/`).
-- Replace the placeholder benchmarks with sourced figures.
+- Replace the placeholder benchmarks with sourced figures (three sourced rows added 2026-12-17; six placeholders remain).
+- GTM playbook: `monthly-business-review` skill, journey gold model, `capacity-planning` skill, qualitative ICP step, RICE in `recommend-automation` (projects/gtm-playbook/CONTEXT.md).
 - Evaluate Dokploy for hosting tests, use and demos.
 - Host the web chat app when a host and a key exist (ADR-0022).
 - Pin the AI security review action to a commit, add the secret, then switch the pipeline on (docs/standards/security-review-pipeline.md).

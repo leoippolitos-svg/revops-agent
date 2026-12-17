@@ -101,3 +101,11 @@ cases:
   expected: closed-won-provisioning
 - question: What happens to a closed won deal without a subscription after two weeks?
   expected: closed-won-provisioning
+- question: What are the moments of the customer journey from lead to expansion?
+  expected: customer-journey
+- question: What is a SAL at Fernway?
+  expected: customer-journey
+- question: How long from signed deal to go-live?
+  expected: customer-journey
+- question: Can we measure adoption and expansion yet?
+  expected: customer-journey

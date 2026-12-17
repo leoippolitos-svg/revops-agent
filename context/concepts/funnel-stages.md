@@ -3,8 +3,8 @@ id: funnel-stages
 title: Funnel stages
 owner_team: Sales
 status: canonical
-last_reviewed: 2026-10-30
-related: [mql, mrr, cross-cutting-rules]
+last_reviewed: 2026-12-17
+related: [mql, mrr, cross-cutting-rules, customer-journey]
 ---
 
 # Funnel stages
@@ -46,6 +46,7 @@ A deal moves forward through four open stages: qualification, discovery, proposa
 ## Team differences
 
 - SDRs say "qualified" when a lead is flagged and accepted. Sales says "qualified" only once the deal is in discovery, after budget, need and decision maker are confirmed. **The stage definitions in this document are canonical**, so a deal is "qualified" for the funnel when it leaves qualification.
+- People trained elsewhere say SQL and SAL. An SQL is a deal in qualification, and a SAL (sales accepted opportunity) is a deal that reached proposal. The full translation, and the moments before and after this funnel, are in [[concept:customer-journey]].
 
 ## Examples
 
