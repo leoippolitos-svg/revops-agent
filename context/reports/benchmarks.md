@@ -4,7 +4,7 @@ title: External benchmarks
 kind: benchmark
 owner_team: RevOps
 status: draft
-last_reviewed: 2026-10-31
+last_reviewed: 2026-12-17
 related: [metrics-sales, metrics-customer-success, metrics-marketing]
 ---
 
@@ -31,7 +31,18 @@ Market reference values the agent may put next to a Fernway number, always label
 | Customer Success | Net revenue retention, yearly | 100% | 115% | placeholder | n/a |
 | Marketing | MQL to opportunity | 15% | 25% | placeholder | n/a |
 | Onboarding | Days to go-live, mid-market | 45 | 30 | placeholder | n/a |
+| SDR | Ramp time, months (survey average, not a median) | 3.0 | n/a | The Bridge Group, SDR Metrics Report | 2025 |
+| Sales | Buying group size for a complex B2B solution, people | 6 to 10 | n/a | Gartner, B2B buying journey research (summary page) | read 2026-12 |
+| Product | Share of features rarely or never used | 80% | n/a | Pendo, Feature Adoption Report (Pendo's own customer base) | 2019 |
 
 ## Sources
 
 A real version cites public SaaS benchmark surveys and reports by name and year. Each row must name one; until then the status stays draft and the agent says the values are placeholders.
+
+The last three rows are sourced. Each carries the limit of its source, and the agent repeats that limit when it uses the row:
+
+- **SDR ramp** is an average across surveyed companies, not a promise for one hire.
+- **Buying group size** comes from Gartner's public summary, not the full research; other firms count more people, so it is a floor for complex deals, not a universal count.
+- **Unused features** is measured only on tagged features of Pendo's own customers.
+
+Not added, because no primary source was found yet: account executive ramp time (secondary sites quote 5 to 6 months from The Bridge Group), headcount split by function per revenue band, and pipeline coverage ratios (vendor blogs quote 3x to 4x of the remaining target). Pipeline coverage is a planning assumption, see `docs/standards/revops-methodologies.md`, not a benchmark.

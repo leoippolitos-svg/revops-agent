@@ -26,6 +26,10 @@ concepts:
     path: concepts/closed-won-provisioning.md
     summary: When a signed deal gets a workspace and onboarding kickoff, and what provisioning does not do
     status: canonical
+  - id: customer-journey
+    path: concepts/customer-journey.md
+    summary: The eight moments from lead to expansion, each read as volume, conversion and time, and how SQL and SAL map to Fernway stages (qualification and proposal)
+    status: draft
   - id: cross-cutting-rules
     path: concepts/cross-cutting-rules.md
     summary: Currency, dates, internal accounts, data-quality flags and sources of truth that apply to every analysis

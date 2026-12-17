@@ -26,6 +26,10 @@ Conventions used throughout:
 - **Cells with a stability filter.** An ICP is a set of cells (segment × size band × account type), not an adjective. A cell becomes a recommendation only with at least two closed years of n ≥ 15, a spread of at most 20 points between years, and the years shown side by side. Classify cells as primary, stable secondary, secondary to monitor, and candidate (do not anchor).
 - **Lookalike and anti-ICP.** The top decile of lifetime value: does it collapse into one cell or spread (then size is not the only driver)? The anti-ICP is where retention and fit are worst. Turn the best shallow rule ("IF X AND Y", with retention and n) into an instruction for SDRs.
 - **Composition is not cause.** A pattern that survives several controls can still vanish inside the primary ICP; test inside the segment before acting on it.
+- **Ask the teams before the data.** Before the numbers, collect what each team already knows: Marketing's best channels, messages and personas of the last year; Sales' biggest, fastest and most painful lost deals; Customer Success's oldest, favourite and hardest customers; and the accounts with the best margin. These lists become hypotheses for the cells, tested with data, never conclusions on their own.
+- **Success fit, not only firmographics.** Size and industry say who can buy. Whether the customer will succeed also depends on technical fit (the systems it must connect), functional fit (the features it cannot live without), method fit (it believes in the way the product works), experience (it has been through a similar change before) and culture (a "we build everything ourselves" account is an anti-profile). Most of these need interviews; record them per account so they can be tested later.
+- **Score clusters before choosing one.** When several candidate groups exist, score each on the strength of the pain, product readiness, partners, ability to sell to it, price fit, competition, clarity of the value proposition and adjacency to the current base. The score picks which cells to test first; conversion and lifetime value by cluster decide.
+- **Map the buying group.** A complex B2B purchase involves several people (Gartner's public figure is six to ten). An account where only one or two contacts are known is not understood; the gap is a qualification risk, not a detail.
 - **A living ICP.** Revalidate every quarter: leading (meetings and wins by size, in the first quarter), short lagging (activation in 90 days of wins), long lagging (renewal by cohort). Alarm on a ranking drift above five positions, or the core profile below the non-core in two reads in a row.
 
 ## 2. Funnel and conversion
@@ -121,6 +125,42 @@ Rules: calibrate against the anchors first; change one thing at a time and show 
 - Compare the same month year on year, with the list of active people each year (headcount changes).
 - A validated intermediate export makes the comparison reproducible.
 - An executive report in four blocks: context, inventory of automations, effect on volume and result, reading and limits.
+
+## 13. The customer journey as one data model
+
+- **One path from lead to expansion.** Model the journey as a bowtie (the shape Winning by Design publishes as a standard): acquisition moments on the left, the signature in the middle, onboarding, adoption and expansion on the right. Fernway's moments are in the `customer-journey` context document.
+- **Three numbers per moment:** volume, conversion to the next moment (by cohort) and time between moments. Volume alone hides the problem.
+- **Standard words first.** Agree on what lead, MQL, SQL, SAL, signed, live and adopted mean before building a dashboard; a dashboard built on loose words only moves the argument.
+- **Direct and cross-team rates.** A direct rate links two neighbouring moments and has one owner. A cross-team rate (lead to qualified deal, signed to live) spans several teams and is where handoffs break.
+- **Grow the model with maturity.** A young operation tracks lead, meeting and signature; more moments come only when their data is reliable. A moment without a source is reported as missing.
+- **Do the compounding honestly.** Improving each of n conversions by 10% multiplies the output by 1.1ⁿ: +46% over four conversions, +61% over five, double only after about seven. The claim "10% everywhere doubles revenue" needs that many steps.
+
+## 14. Monthly business review
+
+A monthly forum that turns the numbers into one diagnosis and a few decisions. It is not an activity report.
+
+- **Prerequisites:** an ICP with criteria stored in the CRM, the journey model of section 13, a forecast with written assumptions per stage (section 7), and capacity checked against the plan (section 15). Without the assumptions there is no baseline, only last month.
+- **Agenda, in order:** (1) status of last month's actions; (2) the three main messages; (3) a method note: definitions, cohorts, pro-rating; (4) the journey against the assumptions: volume, conversion, time; (5) the cause, opened by team, channel or ICP cell; (6) recovery scenarios built from the assumptions; (7) actions, each with an owner, a date and a success metric.
+- **One dominant bottleneck.** Find the stage that limits the result, then open its breakdowns. Opening every breakdown at once loses the message.
+- **Typical readings:** high volume with low conversion points to capacity or lead quality; low volume with good conversion points to demand generation; time above the assumption means an ageing pipeline (decision maker or process not mapped); a very high lead-to-MQL rate often means loose qualification or a volume incentive; a result that depends on a few people is a risk, not a strength; an average ticket off the assumption means a mix shift or ICP drift.
+- **Compare with the assumption,** not only with last month or last year. Recalibrate assumptions about once a year (after the first half), not every quarter: a quarter is too short for a cohort to close.
+- **Pipeline coverage** is a planning assumption, commonly set at about three times the remaining target; check it against the real win rate and cycle length before using it.
+- **Never end without approved actions,** and never present a purely descriptive analysis. Between reviews, the actions are followed in one-on-ones and weekly rituals.
+
+## 15. Capacity and planning backwards
+
+- **From target to stages.** Divide the target by the average deal value to get signed deals per month; walk back through each conversion and each time between stages to get how many opportunities must be in each stage, and in which earlier month. This table is the baseline of section 14.
+- **From deals to people.** Ramped sellers needed = deals needed per month ÷ deals one ramped seller closes per month. Then add ramp time: a new hire produces nothing at first and full output only after ramping.
+- **Ramp is at least one sales cycle.** A seller rarely closes a deal they did not open, so ramp time is onboarding plus at least one full cycle; longer cycles and bigger tickets ramp slower. Survey averages are in the `benchmarks` context document; use the company's own history when it exists.
+- **Ramp as a curve, not a switch.** Plan capacity month by month with partial productivity during ramp, and with attrition, so the plan does not assume a full team from the hiring date.
+
+## 16. Prioritising initiatives
+
+- **Score with RICE** (published by Intercom): reach (people affected in a period) × impact (a fixed scale) × confidence (a fixed percentage) ÷ effort (person-months). The score orders the list; it does not replace judgement.
+- **Order by type:** first remove constraints that block the plan, then improve what exists, then innovate, then run controlled tests.
+- **Label every item:** committed (owner, metric, being built), discovery (being explored, expectations managed) or bet (a hypothesis, said to be one).
+- **Plan outcomes, not outputs.** Each initiative names the business number it should move. Launching is not done when the task closes; it is done when behaviour changes, so measure the result after launch (section 12).
+- **Few at a time:** no more than three main initiatives per quarter, and pause an initiative as soon as it has lost its reason, instead of finishing it by inertia.
 
 ## Appendix: BI modelling traps
 

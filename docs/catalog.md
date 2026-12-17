@@ -33,7 +33,7 @@ Business grain, ready to use. The agent and the MCP server read only this layer.
 
 Monthly recurring revenue and its movements, one row per calendar month from the first subscription to the month of the newest data. The last row is a month still in progress.
 
-**Context:** [Cross-cutting rules](../context/concepts/cross-cutting-rules.md), [Monthly recurring revenue](../context/concepts/mrr.md)
+**Context:** [Cross-cutting rules](../context/concepts/cross-cutting-rules.md), [Customer journey](../context/concepts/customer-journey.md), [Monthly recurring revenue](../context/concepts/mrr.md)
 
 | Column | Description |
 |---|---|
@@ -80,7 +80,7 @@ Number and value of deals that entered each stage of the sales funnel in each ca
 
 Funnel conversion by cohort, one row per calendar month in which deals entered qualification. Each row follows the deals of that cohort and counts how many ever reached each later stage, so recent cohorts are still maturing.
 
-**Context:** [Funnel stages](../context/concepts/funnel-stages.md)
+**Context:** [Customer journey](../context/concepts/customer-journey.md), [Funnel stages](../context/concepts/funnel-stages.md)
 
 | Column | Description |
 |---|---|
@@ -99,7 +99,7 @@ Funnel conversion by cohort, one row per calendar month in which deals entered q
 
 Marketing qualified leads counted the way Marketing counts them and the way Sales counts them, one row per calendar month in which a form was submitted.
 
-**Context:** [Marketing qualified lead](../context/concepts/mql.md)
+**Context:** [Customer journey](../context/concepts/customer-journey.md), [Marketing qualified lead](../context/concepts/mql.md)
 
 | Column | Description |
 |---|---|
@@ -192,6 +192,8 @@ Company records flagged as possible duplicates, one row each, with the shared na
 
 One row per subscription with the date of each onboarding milestone and the latest one reached. The input of the onboarding auto-advance.
 
+**Context:** [Customer journey](../context/concepts/customer-journey.md)
+
 | Column | Description |
 |---|---|
 | `subscription_id` | Primary key. Identifier of the subscription in billing. |
@@ -234,6 +236,8 @@ One row per deal with its owner, stage and yearly amount. The input of the deal 
 ### `gold.account_health`
 
 The latest health score and band of each company, from the Customer Success tool. A reading of the present, not a churn prediction.
+
+**Context:** [Customer journey](../context/concepts/customer-journey.md)
 
 | Column | Description |
 |---|---|
