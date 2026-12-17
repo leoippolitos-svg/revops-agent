@@ -19,5 +19,6 @@ Skills the RevOps agent loads to do business work. A skill named in an intent's 
 | who is our ideal customer | `icp-analysis` | standard | `icp`, `company` |
 | how is the business really doing | `business-health-diagnosis` | standard | `okrs`, `metrics-*` |
 | did an automation deliver | `automation-impact` | standard | the automation's spec |
+| prepare the monthly business review | `monthly-business-review` | standard | `monthly-business-review`, `plan-assumptions`, `customer-journey`, `okrs` |
 
 The methods behind these skills are in [docs/standards/revops-methodologies.md](../../docs/standards/revops-methodologies.md).

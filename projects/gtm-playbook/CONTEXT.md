@@ -1,9 +1,18 @@
 # GTM playbook: context
 
 ## Summary
-The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (first pull request). Five pieces remain, in this order: the `monthly-business-review` skill, a journey gold model, the `capacity-planning` skill, the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
+The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). The `monthly-business-review` skill, with its plan assumptions and ritual, is built (#77); its assumption values wait for the owner. Four pieces remain, in this order: a journey gold model, the `capacity-planning` skill, the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
 
 ## Session history
+
+- **Digest, date:** 2026-12-17 (second session)
+- **Context:** second piece of the project, after #76 merged.
+- **What was done:** wrote the `monthly-business-review` agent skill, the `plan-assumptions` rule document and the `monthly-business-review` process document, a skill-map row and a trigger test.
+- **Result:** the skill can build a full pack from gold today. Assumption values are not approved, so it runs on defaults computed from mature cohorts and says so.
+- **Decision:** no router intent was added; the skill is picked from the skill map, like `business-health-diagnosis`. Retrieval eval cases cover concepts only, so the two new documents have none.
+- **Open items:** owner approval of the assumption values; the four remaining pieces in the summary.
+- **Where the detail is:** `records/2026-12-17-monthly-business-review.md`.
+- **Catalog:** rebuilt for the two new documents; no model changed.
 
 - **Digest, date:** 2026-12-17
 - **Context:** the owner took a GTM engineering course (classes from November to December 2026: business review, GTM principles, product mindset, roadmap, data model, ICP and team structure) and asked what the repository should take from it.
