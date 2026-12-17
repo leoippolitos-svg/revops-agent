@@ -1,0 +1,8 @@
+should_trigger:
+  - "how many sellers do we need to hit the target?"
+  - "when should we hire the next account executive?"
+  - "how many deals must be in proposal each month to reach the Q4 goal?"
+should_not_trigger:
+  - "where will MRR land this year?"
+  - "which deals should we focus on?"
+  - "prepare the monthly business review"

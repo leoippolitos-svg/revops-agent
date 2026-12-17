@@ -20,5 +20,6 @@ Skills the RevOps agent loads to do business work. A skill named in an intent's 
 | how is the business really doing | `business-health-diagnosis` | standard | `okrs`, `metrics-*` |
 | did an automation deliver | `automation-impact` | standard | the automation's spec |
 | prepare the monthly business review | `monthly-business-review` | standard | `monthly-business-review`, `plan-assumptions`, `customer-journey`, `okrs` |
+| how many sellers or deals the target needs | `capacity-planning` | standard | `plan-assumptions`, `okrs`, `lead-routing` |
 
 The methods behind these skills are in [docs/standards/revops-methodologies.md](../../docs/standards/revops-methodologies.md).

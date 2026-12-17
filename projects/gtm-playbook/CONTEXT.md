@@ -1,9 +1,18 @@
 # GTM playbook: context
 
 ## Summary
-The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). The `monthly-business-review` skill, with its plan assumptions and ritual, is built (#77); its assumption values wait for the owner. The journey has one gold table, `customer_journey_monthly` (#78). Three pieces remain: the `capacity-planning` skill, the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
+The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). Built since: the `monthly-business-review` skill with plan assumptions and ritual (#77), the `customer_journey_monthly` gold table (#78) and the `capacity-planning` skill (#79). Assumption values wait for the owner. Two pieces remain: the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
 
 ## Session history
+
+- **Digest, date:** 2026-12-17 (fourth session)
+- **Context:** fourth piece of the project, after #78 merged.
+- **What was done:** wrote the `capacity-planning` agent skill, five capacity rows in `plan-assumptions`, a skill-map row and a trigger test.
+- **Result:** the skill can build a backwards plan from gold today, with ramp and deals per seller as labelled defaults.
+- **Decision:** ramp is assumed (no hire date in the data); no departures assumed; team totals by default, per-seller figures only for the roles `agent-security` allows.
+- **Open items:** `hired_at` in the owner data (its own data PR); the two pieces in the summary; owner approval of the assumptions.
+- **Where the detail is:** `records/2026-12-17-capacity-planning.md`.
+- **Catalog:** rebuilt; no model changed.
 
 - **Digest, date:** 2026-12-17 (third session)
 - **Context:** third piece of the project, after #77 merged.

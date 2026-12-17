@@ -32,8 +32,13 @@ The baseline that the monthly business review compares against: for each moment 
 | Live | Days from kickoff to go-live | not set | median of the days from [[gold.onboarding_progress.kickoff_at]] to [[gold.onboarding_progress.go_live_at]] |
 | Pipeline | Coverage: open pipeline over the value still needed this quarter | not set | 3, a common planning convention, not a benchmark |
 | Retention | Churned MRR over starting MRR | not set | the OKR target in [[doc:okrs]] |
+| Capacity | Deals one ramped seller signs per month, per team | not set | median per month of closed won deals per owner in [[gold.deal_subscription_reconciliation.owner_id]] and [[gold.deal_subscription_reconciliation.closed_at]], over the last twelve months, by [[gold.owner_directory.team]] |
+| Capacity | Months for a new seller to ramp | not set | one month of onboarding plus [[gold.customer_journey_monthly.median_days_qualified_to_signed]], rounded up to whole months; there is no hire date in the data to measure it |
+| Capacity | Output during ramp | not set | linear: a seller in month k of an r-month ramp signs k/r of a ramped seller |
+| Capacity | Sellers who leave per year | not set | none assumed; say so in every plan |
+| Capacity | Open deals one seller can carry | the limits in [[concept:lead-routing]] | the same |
 
-- The backwards plan (section 15 of `docs/standards/revops-methodologies.md`) uses these values to say how many deals must be in each stage in each month to reach the target.
+- The backwards plan (section 15 of `docs/standards/revops-methodologies.md`) uses these values to say how many deals must be in each stage in each month to reach the target, and the capacity rows to say how many ramped sellers that takes, see the `capacity-planning` agent skill.
 
 ## Owner and approvers
 
