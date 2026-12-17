@@ -1,0 +1,8 @@
+should_trigger:
+  - "prepare the November MBR"
+  - "build the monthly business review pack"
+  - "how did last month go against the plan, for the monthly revenue meeting?"
+should_not_trigger:
+  - "how is the business really doing?"
+  - "what was MRR last month?"
+  - "why did conversion drop?"

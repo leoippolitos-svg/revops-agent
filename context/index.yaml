@@ -42,6 +42,8 @@ concepts:
 documents:
   - {id: company, kind: company, path: company/company.md, status: canonical, summary: "What Fernway sells, to whom, through which systems, and its glossary"}
   - {id: okrs, kind: okrs, path: company/okrs.md, status: canonical, summary: "Objectives and key results of the cycle, with baselines and targets"}
+  - {id: plan-assumptions, kind: rule, path: company/plan-assumptions.md, status: draft, summary: "Volume, conversion and time the plan expects at each journey moment, the baseline of the business review"}
+  - {id: monthly-business-review, kind: process, path: rules/monthly-business-review.md, status: draft, summary: "When and how the monthly business review runs, who presents, and the template of its pack"}
   - {id: entities, kind: entities, path: company/entities.md, status: canonical, summary: "Teams, people, segments and pipelines, and how to resolve vague references"}
   - {id: area-marketing, kind: area, path: areas/area-marketing.md, status: canonical, summary: "How the Marketing area works"}
   - {id: area-sdr, kind: area, path: areas/area-sdr.md, status: canonical, summary: "How the SDR area works"}
