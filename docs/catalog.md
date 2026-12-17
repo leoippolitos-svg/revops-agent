@@ -17,6 +17,7 @@ Business grain, ready to use. The agent and the MCP server read only this layer.
 - [`gold.funnel_time_in_stage_monthly`](#goldfunneltimeinstagemonthly)
 - [`gold.deal_subscription_reconciliation`](#golddealsubscriptionreconciliation)
 - [`gold.possible_duplicate_company`](#goldpossibleduplicatecompany)
+- [`gold.customer_journey_monthly`](#goldcustomerjourneymonthly)
 - [`gold.onboarding_progress`](#goldonboardingprogress)
 - [`gold.subscription_lifecycle`](#goldsubscriptionlifecycle)
 - [`gold.deal_amount`](#golddealamount)
@@ -185,6 +186,26 @@ Company records flagged as possible duplicates, one row each, with the shared na
 | `records_with_name` | How many flagged records share this name key. |
 | `owner_id` | Owner of the company record. |
 | `created_at` | Date the company record was created. |
+
+<a id="goldcustomerjourneymonthly"></a>
+
+### `gold.customer_journey_monthly`
+
+One row per month with the volume of each moment of the customer journey, from form submission to go-live, and the median time of the two long handoffs. Conversion by cohort is in funnel_conversion_monthly; adoption and expansion have no source yet.
+
+**Context:** [Customer journey](../context/concepts/customer-journey.md)
+
+| Column | Description |
+|---|---|
+| `month` | Primary key. First day of the month the events happened in. |
+| `form_submissions` | Form submissions in the month; the same figure as mql_monthly. |
+| `marketing_mqls` | Submissions in the month flagged as MQL by Marketing; the same figure as mql_monthly. |
+| `deals_qualified` | Deals that entered the qualification stage in the month. |
+| `deals_reached_proposal` | Deals that entered the proposal stage in the month. |
+| `deals_signed` | Deals that entered closed_won in the month. |
+| `subscriptions_live` | Subscriptions that reached the go-live onboarding milestone in the month. |
+| `median_days_qualified_to_signed` | For deals signed in the month, the median days from entering qualification to closed_won. Empty when no deal signed; deals with dates out of order are left out. |
+| `median_days_signed_to_live` | For subscriptions live in the month, the median days from the deal's close date to go-live. Empty when none; subscriptions without a won deal, or with go-live before the close, are left out. |
 
 <a id="goldonboardingprogress"></a>
 
