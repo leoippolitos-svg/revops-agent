@@ -1,9 +1,18 @@
 # GTM playbook: context
 
 ## Summary
-The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). The `monthly-business-review` skill, with its plan assumptions and ritual, is built (#77); its assumption values wait for the owner. Four pieces remain, in this order: a journey gold model, the `capacity-planning` skill, the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
+The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). The `monthly-business-review` skill, with its plan assumptions and ritual, is built (#77); its assumption values wait for the owner. The journey has one gold table, `customer_journey_monthly` (#78). Three pieces remain: the `capacity-planning` skill, the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
 
 ## Session history
+
+- **Digest, date:** 2026-12-17 (third session)
+- **Context:** third piece of the project, after #77 merged.
+- **What was done:** built `gold.customer_journey_monthly` with tests and catalog entries, and linked it from `customer-journey` and `data-map`.
+- **Result:** the table reconciles exactly with `mql_monthly`, `funnel_stage_monthly` and `onboarding_progress`.
+- **Decision:** no conversion columns (counts by event month are not cohorts); no adoption or expansion columns (no source).
+- **Open items:** the three pieces in the summary; owner approval of the plan assumptions.
+- **Where the detail is:** `records/2026-12-17-customer-journey-monthly.md`.
+- **Catalog:** rebuilt with the new model.
 
 - **Digest, date:** 2026-12-17 (second session)
 - **Context:** second piece of the project, after #76 merged.

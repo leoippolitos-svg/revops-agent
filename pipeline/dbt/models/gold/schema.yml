@@ -217,6 +217,34 @@ models:
         description: Owner of the company record.
       - name: created_at
         description: Date the company record was created.
+  - name: customer_journey_monthly
+    description: One row per month with the volume of each moment of the customer journey, from form submission to go-live, and the median time of the two long handoffs. Conversion by cohort is in funnel_conversion_monthly; adoption and expansion have no source yet.
+    columns:
+      - name: month
+        description: Primary key. First day of the month the events happened in.
+        data_tests: [unique, not_null]
+      - name: form_submissions
+        description: Form submissions in the month; the same figure as mql_monthly.
+        data_tests: [not_null]
+      - name: marketing_mqls
+        description: Submissions in the month flagged as MQL by Marketing; the same figure as mql_monthly.
+        data_tests: [not_null]
+      - name: deals_qualified
+        description: Deals that entered the qualification stage in the month.
+        data_tests: [not_null]
+      - name: deals_reached_proposal
+        description: Deals that entered the proposal stage in the month.
+        data_tests: [not_null]
+      - name: deals_signed
+        description: Deals that entered closed_won in the month.
+        data_tests: [not_null]
+      - name: subscriptions_live
+        description: Subscriptions that reached the go-live onboarding milestone in the month.
+        data_tests: [not_null]
+      - name: median_days_qualified_to_signed
+        description: For deals signed in the month, the median days from entering qualification to closed_won. Empty when no deal signed; deals with dates out of order are left out.
+      - name: median_days_signed_to_live
+        description: For subscriptions live in the month, the median days from the deal's close date to go-live. Empty when none; subscriptions without a won deal, or with go-live before the close, are left out.
   - name: onboarding_progress
     description: One row per subscription with the date of each onboarding milestone and the latest one reached. The input of the onboarding auto-advance.
     columns:
