@@ -11,7 +11,6 @@ Pending items that must not get lost between sessions. Never delete a line: move
 - Approve the values in `context/company/plan-assumptions.md` (the business review runs on computed defaults until then).
 - Add `hired_at` to the owner data so seller ramp can be measured (capacity-planning assumes it today).
 - ICP: CRM fields for the five success-fit checks, and a gold table of contacts per company for buying-group coverage.
-- GTM playbook: RICE in `recommend-automation` (projects/gtm-playbook/CONTEXT.md).
 - Evaluate Dokploy for hosting tests, use and demos.
 - Host the web chat app when a host and a key exist (ADR-0022).
 - Pin the AI security review action to a commit, add the secret, then switch the pipeline on (docs/standards/security-review-pipeline.md).
@@ -19,6 +18,7 @@ Pending items that must not get lost between sessions. Never delete a line: move
 
 ## Done
 
+- 2026-12-19: GTM playbook built: journey, business review, journey gold table, capacity planning, qualitative ICP, RICE (#76 to #81).
 - 2026-10-31: gold models for cost per MQL, MQL to deal, health band, tickets and time to go-live.
 
 - 2026-10-31: README rewritten for newcomers (#45, #48).

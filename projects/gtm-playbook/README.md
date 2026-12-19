@@ -19,4 +19,4 @@ Nothing to run. Each piece is used through the agent skills and context document
 RevOps lead.
 
 ## Status
-In progress since 2026-12-17: the context and methods are written; the skills and data pieces are open, see `CONTEXT.md`.
+Built on 2026-12-19 (#76 to #81). What is left is the owner's: approving the plan assumptions and three data requests, listed in `BACKLOG.md`.
