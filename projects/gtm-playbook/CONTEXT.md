@@ -1,9 +1,18 @@
 # GTM playbook: context
 
 ## Summary
-The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). Built since: the `monthly-business-review` skill (#77), the `customer_journey_monthly` gold table (#78), the `capacity-planning` skill (#79) and the qualitative ICP step (#80). Assumption values wait for the owner. One piece remains: prioritisation in `recommend-automation`.
+Built. Context and methods (#76), the `monthly-business-review` skill (#77), the `customer_journey_monthly` gold table (#78), the `capacity-planning` skill (#79), the qualitative ICP step (#80) and RICE prioritisation in `recommend-automation` (#81). Open, all with the owner: approve the plan assumptions, add `hired_at` to the owner data, CRM fields for success fit, and a gold table of contacts per company.
 
 ## Session history
+
+- **Digest, date:** 2026-12-19
+- **Context:** last piece of the project, run end to end with the owner's go-ahead to merge each PR once CI passes.
+- **What was done:** added RICE scoring, ordering by type, committed / discovery / bet labels, a named outcome and a who-does-it step to `recommend-automation`; closed the project.
+- **Result:** every piece planned on 2026-12-17 is merged.
+- **Decision:** RICE factors are always shown next to the score, and a 50% confidence is called a guess.
+- **Open items:** the four owner items in the summary, tracked in `BACKLOG.md`.
+- **Where the detail is:** `records/2026-12-19-rice-prioritisation.md`.
+- **Catalog:** no change.
 
 - **Digest, date:** 2026-12-18
 - **Context:** fifth piece of the project, after #79 merged.
