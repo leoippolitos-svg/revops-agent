@@ -1,9 +1,18 @@
 # GTM playbook: context
 
 ## Summary
-The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). Built since: the `monthly-business-review` skill with plan assumptions and ritual (#77), the `customer_journey_monthly` gold table (#78) and the `capacity-planning` skill (#79). Assumption values wait for the owner. Two pieces remain: the qualitative step in `icp-analysis`, and prioritisation in `recommend-automation`.
+The customer journey, the monthly business review, backwards planning, a qualitative ICP and RICE prioritisation are written as context and methods (#76). Built since: the `monthly-business-review` skill (#77), the `customer_journey_monthly` gold table (#78), the `capacity-planning` skill (#79) and the qualitative ICP step (#80). Assumption values wait for the owner. One piece remains: prioritisation in `recommend-automation`.
 
 ## Session history
+
+- **Digest, date:** 2026-12-18
+- **Context:** fifth piece of the project, after #79 merged.
+- **What was done:** added team inputs, success fit and buying group to `icp`, and the matching steps to `icp-analysis`.
+- **Result:** the skill now separates what the data shows from what only the teams and the account owners know.
+- **Decision:** success fit and buying group are named as open checks, never estimated.
+- **Open items:** CRM fields for success fit; a gold table of contacts per company; RICE in `recommend-automation`.
+- **Where the detail is:** `records/2026-12-18-icp-qualitative.md`.
+- **Catalog:** rebuilt; no model changed.
 
 - **Digest, date:** 2026-12-17 (fourth session)
 - **Context:** fourth piece of the project, after #78 merged.
