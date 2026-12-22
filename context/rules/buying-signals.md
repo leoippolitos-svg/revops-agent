@@ -3,7 +3,7 @@ id: buying-signals
 title: Buying signals and account priority
 kind: rule
 owner_team: Sales
-status: draft
+status: canonical
 last_reviewed: 2026-12-22
 related: [icp, prospecting, area-sdr, lead-routing]
 ---
@@ -12,7 +12,7 @@ related: [icp, prospecting, area-sdr, lead-routing]
 
 ## Purpose
 
-Which events count as a reason to contact a company now, how long each one stays valid, and who acts on it. SDRs and sellers use it to choose which accounts to work first; the agent reads it when asked "which accounts should we contact this week" or "why is this account a priority". Fit comes from [[doc:icp]] and what a message may say from [[doc:prospecting]]; neither is repeated here. Sales owns it with Marketing and RevOps. It stays draft because the windows and the strong or normal labels are assumptions, not yet tested against Fernway's own results.
+Which events count as a reason to contact a company now, how long each one stays valid, and who acts on it. SDRs and sellers use it to choose which accounts to work first; the agent reads it when asked "which accounts should we contact this week" or "why is this account a priority". Fit comes from [[doc:icp]] and what a message may say from [[doc:prospecting]]; neither is repeated here. Sales owns it with Marketing and RevOps. The windows and the strong or normal labels were approved on 2026-12-22 as starting values; they are a decision, not yet tested against Fernway's own results.
 
 ## Rules
 
@@ -53,7 +53,7 @@ A signal is a dated event about a company. It is active from the day it happened
 - A person decides every contact. Nothing is sent, assigned or written to the CRM from this list.
 - Opt-outs are not in the data, so the SDR checks them in the CRM before any contact.
 
-### Testing the assumptions
+### Testing the starting values
 
 Every quarter, compare how many companies opened a deal within 90 days with and without each signal, with the number of cases. A signal that makes no difference is removed. A signal with fewer than 10 cases changes nothing.
 

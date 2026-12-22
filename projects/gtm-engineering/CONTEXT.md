@@ -7,6 +7,15 @@ The study guide and the buying signals are built. Waterfall enrichment and retri
 
 Newest first. One digest per session, in the format of the `session-closing` context document.
 
+- **Digest, date:** 2026-12-22 (third)
+- **Context:** the owner reviewed the signal windows and strengths.
+- **What was done:** moved `buying-signals` from draft to canonical, with no value changed.
+- **Result:** the agent treats the windows as approved starting values, and still says they are not tested against results.
+- **Decision:** forms 30 days, hiring 60, new operations leader and new location 90; a flagged form and a new leader are strong, the rest normal.
+- **Open items:** the lift of each signal is not measured yet; opt-outs are not in the data.
+- **Where the detail is:** `context/rules/buying-signals.md`, `records/2026-12-22-buying-signals-approved.md`.
+- **Catalog:** nothing runs.
+
 - **Digest, date:** 2026-12-22 (second)
 - **Context:** second piece of the project, buying signals.
 - **What was done:** wrote the rules, a simulated signal provider, the silver and gold models, the agent skill and the eval cases.
