@@ -1,0 +1,10 @@
+should_trigger:
+  - "which accounts should SDRs contact this week?"
+  - "which companies are showing buying signals?"
+  - "why is this account a priority?"
+  - "who should we prospect first?"
+should_not_trigger:
+  - "which deals should we focus on this week?"
+  - "which customers are at risk of churning?"
+  - "who is our ideal customer?"
+  - "send an email to the top accounts"

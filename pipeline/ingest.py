@@ -8,7 +8,7 @@ CSV file is appended to a table named bronze.<source>_<object>, for example
 data/raw/crm/deals.csv becomes bronze.crm_deals. Three columns are added:
 
     _loaded_at   when the batch was loaded
-    _source      the source system folder (crm, marketing, billing, cs)
+    _source      the source system folder (crm, marketing, billing, cs, signals)
     _batch_id    the snapshot folder name, e.g. as_of=2026-01-02
 
 Run from the repository root:

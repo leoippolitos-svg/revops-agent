@@ -85,6 +85,7 @@ def test_primary_keys_are_unique(tmp_path):
         "cs/onboarding_milestones.csv": "milestone_id",
         "cs/health_scores.csv": "score_id",
         "cs/tickets.csv": "ticket_id",
+        "signals/account_signals.csv": "signal_id",
     }
     for file_name, key in keys.items():
         values = [r[key] for r in read_rows(tmp_path / file_name)]
@@ -308,6 +309,16 @@ def test_tickets_close_after_they_open(tmp_path):
         assert ticket["closed_at"] == "" or ticket["closed_at"] >= ticket["opened_at"]
 
 
+def test_signals_are_noticed_after_they_happen_and_point_to_a_real_company(tmp_path):
+    generate.generate(seed=42, out_dir=tmp_path)
+    created = {r["company_id"]: r["created_at"] for r in read_rows(tmp_path / "crm" / "companies.csv")}
+    rows = read_rows(tmp_path / "signals" / "account_signals.csv")
+    assert {r["signal_type"] for r in rows} == set(generate.signals.SIGNAL_SOURCES)
+    for row in rows:
+        assert created[row["company_id"]] <= row["occurred_at"] <= row["detected_at"]
+        assert row["detected_at"] <= generate.billing_cs.WORLD_END.isoformat()
+
+
 # --- Simulated time: snapshots as of a day, and --days ---------------------------
 
 # One id column per table, used to follow rows from one day to the next.
@@ -317,6 +328,7 @@ KEYS = {
     "billing/subscriptions": "subscription_id", "billing/invoices": "invoice_id",
     "billing/payments": "payment_id", "cs/onboarding_milestones": "milestone_id",
     "cs/health_scores": "score_id", "cs/tickets": "ticket_id",
+    "signals/account_signals": "signal_id",
 }
 DAY = date(2025, 9, 30)
 

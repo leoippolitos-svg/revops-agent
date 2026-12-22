@@ -11,7 +11,7 @@ Medallion lakehouse · context by area · intent routing · RAG with evals · re
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-lakehouse-FFF000?logo=duckdb&logoColor=black)
 ![dbt](https://img.shields.io/badge/dbt-transformations-FF694B?logo=dbt&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-588-brightgreen)
+![Tests](https://img.shields.io/badge/tests-594-brightgreen)
 ![Status](https://img.shields.io/badge/status-built%2C%20not%20run%20on%20a%20real%20model-yellow)
 
 [Quick start](#quick-start) · [What this is](#what-this-is) · [Why](#why-it-exists) · [Status](#what-is-built-and-what-is-not) · [What it controls](#what-it-controls-and-what-it-cannot-touch) · [Proof](#proof-it-works) · [Reading guide](#reading-guide) · [How it works](#how-it-works) · [Run it](#run-it) · [Decisions](#design-decisions)
@@ -69,9 +69,9 @@ So this project treats the agent as the last mile of a data and context system, 
 
 | Piece | Built and tested | Run for real |
 |---|---|---|
-| Data pipeline: generator, bronze → silver → gold with dbt | Yes, 18 gold models with tests | Yes, end to end on fictional data |
-| Context layer: 7 concepts and 32 documents by kind, catalog, checks | Yes | Yes |
-| Retrieval by category, incremental reingest, 54 retrieval, 67 router and 12 profile cases | Yes | Yes, scored above |
+| Data pipeline: generator, bronze → silver → gold with dbt | Yes, 20 gold models with tests | Yes, end to end on fictional data |
+| Context layer: 7 concepts and 35 documents by kind, catalog, checks | Yes | Yes |
+| Retrieval by category, incremental reingest, 54 retrieval, 69 router and 13 profile cases | Yes | Yes, scored above |
 | Five agent tools, router cascade, category profiles, four-block prompt, cost per answer | Yes, with a scripted model | No model call; prices left empty, so cost is logged as null |
 | Model adapter (Claude Messages API, standard library, cache markers) | Yes, against a fake API | No, never used a key |
 | Read-only MCP server (JSON-RPC over stdio) | Yes, against hand-made messages | No real MCP client |
@@ -99,7 +99,7 @@ The design rule is that **the agent advises and people execute.** Each row is so
 | What it does | What it can touch | The limit that holds | Read more |
 |---|---|---|---|
 | **Answers revenue questions** | `gold` tables and context, through 5 read-only tools | One parsed `SELECT`; `silver` and `bronze` refused; closed map keys; real total next to every sample ([ADR-0013](docs/adr/0013-query-gold-checks-the-parsed-query-and-the-connection.md), [ADR-0019](docs/adr/0019-a-fifth-read-only-tool-for-closed-maps.md)) | [`agent/`](agent) |
-| **Defines every metric once** | 7 concepts and 32 documents by company, area, metric, CRM map, report and rule | A check fails the PR if a document misses a section of its kind or points at a column that does not exist | [`context/`](context), [`docs/catalog.md`](docs/catalog.md) |
+| **Defines every metric once** | 7 concepts and 35 documents by company, area, metric, CRM map, report and rule | A check fails the PR if a document misses a section of its kind or points at a column that does not exist | [`context/`](context), [`docs/catalog.md`](docs/catalog.md) |
 | **Serves other tools** | Gold, the catalog and the documents, over MCP | Same guard as the agent; no SQL logic of its own ([ADR-0017](docs/adr/0017-mcp-server-speaks-json-rpc-by-hand.md)) | [`mcp_server/`](mcp_server) |
 | **Routes new leads** | One field: the lead's owner (simulated) | Kill switch, cap per run, circuit breaker, read-back, "needs review" never "skipped"; rules from the context document | [`automations/lead-routing/`](automations/lead-routing/SPEC.md) |
 | **Provisions a signed customer** | One workspace request per signed deal (simulated) | Same controls; held on a possible duplicate; no back-fill past 60 days | [`automations/closed-won-provisioning/`](automations/closed-won-provisioning/SPEC.md) |
@@ -146,7 +146,7 @@ Nothing below needs an API key.
 $ python evals/run_retrieval.py
 54 cases: Hit@3 0.981 (target 0.9), MRR 0.880 (target 0.75)
 $ python evals/run_router.py
-router_cases.yaml: 40 cases, accuracy 1.000 (target 0.9)
+router_cases.yaml: 42 cases, accuracy 1.000 (target 0.9)
 router_heldout.yaml: 27 cases, accuracy 1.000 (target 0.9)
 $ python evals/run_profiles.py
 profile_cases.yaml: 12 cases, pass rate 1.000 (target 1.0)
@@ -279,7 +279,7 @@ revops-agent/
 │   └── rules/        # Write-back rules, agent security, ICP, apps, session closing
 ├── agent/
 │   ├── directives/   # AGENT.md (reading order, rules), routing.md (intents, profiles), fallback.md
-│   ├── skills/       # 13 business skills and the question-to-skill map
+│   ├── skills/       # 19 business skills and the question-to-skill map
 │   ├── rag/          # Corpus by category, retrieval, incremental ingest
 │   └── tools/        # Five read-only tools
 ├── mcp_server/       # Read-only MCP server over gold
@@ -296,7 +296,7 @@ revops-agent/
 ├── connectors/       # Registry of every external connection
 ├── design-system/    # Design tokens used by the micro-apps
 ├── destinations/     # Simulated reverse ETL
-├── tests/            # 588 tests covering every piece above
+├── tests/            # 594 tests covering every piece above
 ├── docs/
 │   ├── standards/    # The rules: context, modeling, security, apps, audits, verification, process...
 │   ├── adr/          # Architecture decision records

@@ -6,7 +6,7 @@ Adds the go-to-market engineering layer to the repository, one pull request per 
 | Piece | What it adds | State |
 |---|---|---|
 | Study guide | Concept, source, place in the repository, exercise | built |
-| Buying signals | Signal rules, fictional signal data, a gold priority table and an agent skill | next |
+| Buying signals | Signal rules, fictional signal data, a gold priority table and an agent skill | built |
 | Waterfall enrichment | Simulated providers, with cost, source and quality of every value | planned |
 | Retrieval on paraphrases | Harder eval cases, then a measured choice between the whole context in the prompt, synonyms and hybrid search | planned |
 
@@ -14,9 +14,10 @@ Adds the go-to-market engineering layer to the repository, one pull request per 
 Nowhere on its own: documents, gold models and agent skills. Nothing is scheduled.
 
 ## How to run it
-Nothing to run for the guide. Each later piece says how in its own files.
+`python tools/setup.py` builds the lakehouse, and `gold.account_priority` with it. Read it with `python agent/tools/query_gold.py`, or in the catalog.
 
 ## Rules
+- [buying-signals](../../context/rules/buying-signals.md)
 - [icp](../../context/rules/icp.md)
 - [prospecting](../../context/rules/prospecting.md)
 - [writeback-rules](../../context/rules/writeback-rules.md)

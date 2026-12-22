@@ -68,3 +68,11 @@ def test_search_by_category_and_an_unknown_category_is_refused():
     assert out["results"][0]["category"] == "incidents"
     with pytest.raises(InvalidInput, match="category must be one of"):
         search_context("anything", category="everything")
+
+
+def test_questions_about_buying_signals_reach_their_rules_in_the_reference_category():
+    # The document is a rule, not a concept, so the default search does not cover it by design.
+    for question in ("How long does a buying signal stay valid?",
+                     "Which accounts should SDRs contact first this week?",
+                     "Who acts when a company with an open deal is hiring technicians?"):
+        assert search_context(question, category="reference")["results"][0]["doc_id"] == "buying-signals", question

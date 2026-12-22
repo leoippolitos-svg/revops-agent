@@ -4,7 +4,7 @@ title: Data map of the gold layer
 kind: data-map
 owner_team: RevOps
 status: canonical
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-22
 related: [crm-map, cross-cutting-rules]
 ---
 
@@ -37,6 +37,7 @@ The protocol and map for querying the lakehouse: which layer the agent may read,
 | [[gold.mql_to_deal_monthly]] | one row per month of the MQL | the last 30 days are immature |
 | [[gold.onboarding_progress]] | one row per subscription | milestone dates and the current one |
 | [[gold.customer_journey_monthly]] | one row per month | volume of each journey moment and two handoff times; no conversion, use the cohort table |
+| [[gold.account_priority]] | one row per company, now | rules in [[doc:buying-signals]]; an order of attention, never a probability; filter by relationship before making a list |
 | [[gold.data_quality_snapshot]] | one row, now | the data date is its as-of day |
 
 ## Canonical joins

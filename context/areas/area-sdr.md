@@ -4,7 +4,7 @@ title: SDR area
 kind: area
 owner_team: Sales
 status: canonical
-last_reviewed: 2026-10-31
+last_reviewed: 2026-12-22
 related: [metrics-sdr, mql, lead-routing]
 ---
 
@@ -46,6 +46,7 @@ See [[doc:benchmarks]].
 ## Frequent questions
 
 - "How fast do we answer leads?" The data has no first-touch time, so gold cannot answer it; the agent says so.
+- "Which accounts should I contact first?" The prospects at the top of [[gold.account_priority]], under the rules in [[doc:buying-signals]].
 
 ## Anti-confusions
 

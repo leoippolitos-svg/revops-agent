@@ -1,5 +1,6 @@
 """Builds bronze from generated data, runs dbt on it and checks the silver and gold layers."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -293,3 +294,68 @@ def test_the_new_metric_models_agree_with_silver(lakehouse):
     assert query(db, "SELECT sum(marketing_mqls) FROM gold.mql_to_deal_monthly")[0][0] == flagged
     assert query(db, "SELECT count(*) FROM gold.mql_to_deal_monthly WHERE mqls_with_deal_30d > marketing_mqls") == [(0,)]
     assert query(db, "SELECT sum(budget_usd) FROM gold.campaign_channel_monthly")[0][0] == query(db, "SELECT sum(budget_usd) FROM silver.campaign")[0][0]
+
+
+def documented_signal_rules() -> dict[str, tuple[int, bool]]:
+    """The signal table of the buying-signals document: {type: (window in days, is strong)}."""
+    text = (ROOT / "context" / "rules" / "buying-signals.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| `(\w+)` \|[^|]+\| (\d+) \| (strong|normal) \|$", text, re.M)
+    return {name: (int(days), strength == "strong") for name, days, strength in rows}
+
+
+def test_signal_windows_in_the_model_match_the_document():
+    # The rule lives in the document and is applied in SQL. This is what keeps them equal.
+    sql = (DBT_DIR / "models" / "gold" / "account_priority.sql").read_text(encoding="utf-8")
+    in_sql = {name: (int(days), strong == "true")
+              for name, days, strong in re.findall(r"\('(\w+)', (\d+), (true|false)\)", sql)}
+    assert len(in_sql) == 5
+    assert in_sql == documented_signal_rules()
+
+
+def test_account_priority_agrees_with_a_count_made_in_python(lakehouse):
+    db, _ = lakehouse
+    rules = documented_signal_rules()
+    as_of = query(db, "SELECT as_of FROM gold.data_quality_snapshot")[0][0]
+    events = query(db, "SELECT company_id, signal_type, occurred_at FROM silver.account_signal")
+    events += query(db, """SELECT c.company_id, CASE WHEN f.marketing_mql_flag THEN 'form_mql' ELSE 'form_other' END,
+                                  f.submitted_at
+                           FROM silver.form_submission f JOIN silver.contact c USING (contact_id)""")
+    active, expired = {}, 0
+    for company_id, kind, day in events:
+        if 0 <= (as_of - day).days <= rules[kind][0]:
+            active.setdefault(company_id, set()).add(kind)
+        else:
+            expired += 1
+    assert active and expired  # both cases exist, so the comparison below means something
+
+    companies = dict((r[0], r[1:]) for r in query(db, "SELECT company_id, segment, employee_count FROM silver.company"))
+    rows = query(db, "SELECT company_id, fit, priority_band, active_signal_types FROM gold.account_priority")
+    assert len(rows) == len(companies)
+    for company_id, fit, band, types in rows:
+        segment, employees = companies[company_id]
+        kinds = active.get(company_id, set())
+        assert types == len(kinds)
+        assert fit == ("primary" if segment == "mid_market"
+                       else "secondary" if segment == "enterprise" or employees > 50 else "outside")
+        strong = any(rules[k][1] for k in kinds)
+        assert band == ("not_fit" if fit == "outside" else "now" if strong or len(kinds) >= 2
+                        else "next" if kinds else "watch")
+    assert {r[2] for r in rows} == {"now", "next", "watch", "not_fit"}
+
+
+def test_a_customer_or_an_open_deal_is_never_listed_as_a_prospect(lakehouse):
+    db, _ = lakehouse
+    for wrong in (
+        "SELECT company_id FROM silver.subscription WHERE ended_at IS NULL",
+        "SELECT company_id FROM silver.deal WHERE stage <> 'closed_lost' AND company_id IS NOT NULL",
+    ):
+        listed = query(db, f"""SELECT count(*) FROM gold.account_priority
+                               WHERE relationship = 'prospect' AND company_id IN ({wrong})""")
+        assert listed == [(0,)], wrong
+
+
+def test_attention_order_puts_the_bands_in_sequence(lakehouse):
+    db, _ = lakehouse
+    bands = [r[0] for r in query(db, "SELECT priority_band FROM gold.account_priority ORDER BY attention_order")]
+    order = ["now", "next", "watch", "not_fit"]
+    assert bands == sorted(bands, key=order.index)
