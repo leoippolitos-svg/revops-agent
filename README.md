@@ -71,7 +71,7 @@ So this project treats the agent as the last mile of a data and context system, 
 |---|---|---|
 | Data pipeline: generator, bronze → silver → gold with dbt | Yes, 18 gold models with tests | Yes, end to end on fictional data |
 | Context layer: 7 concepts and 32 documents by kind, catalog, checks | Yes | Yes |
-| Retrieval by category, incremental reingest, 50 retrieval, 67 router and 12 profile cases | Yes | Yes, scored above |
+| Retrieval by category, incremental reingest, 54 retrieval, 67 router and 12 profile cases | Yes | Yes, scored above |
 | Five agent tools, router cascade, category profiles, four-block prompt, cost per answer | Yes, with a scripted model | No model call; prices left empty, so cost is logged as null |
 | Model adapter (Claude Messages API, standard library, cache markers) | Yes, against a fake API | No, never used a key |
 | Read-only MCP server (JSON-RPC over stdio) | Yes, against hand-made messages | No real MCP client |
@@ -144,7 +144,7 @@ Nothing below needs an API key.
 
 ```text
 $ python evals/run_retrieval.py
-50 cases: Hit@3 1.000 (target 0.9), MRR 0.893 (target 0.75)
+54 cases: Hit@3 0.981 (target 0.9), MRR 0.880 (target 0.75)
 $ python evals/run_router.py
 router_cases.yaml: 40 cases, accuracy 1.000 (target 0.9)
 router_heldout.yaml: 27 cases, accuracy 1.000 (target 0.9)
@@ -183,6 +183,7 @@ Short on time? Read in this order.
 | 5 min | [`docs/adr/`](docs/adr) | 24 short decisions, each with the reason and the alternative rejected |
 | 5 min | [`docs/prompt-library.md`](docs/prompt-library.md) | Every prompt the system sends to a model, who uses it, its answer shape and its hash |
 | 10 min | [`docs/standards/revops-methodologies.md`](docs/standards/revops-methodologies.md) | The analysis methods: ICP, funnel, retention, health and deal scores, cohorts, forecast, diagnosis protocol, evaluating AI output, measuring automation impact |
+| 10 min | [`docs/learning/gtm-engineering.md`](docs/learning/gtm-engineering.md) | A study guide: each GTM and AI engineering concept with its source, where it lives here, what is still missing and an exercise |
 | 10 min | [`docs/standards/`](docs/standards) and [`docs/lessons-learned.md`](docs/lessons-learned.md) | The rules the repo enforces on itself, and where they came from |
 
 ## How it works
@@ -299,6 +300,7 @@ revops-agent/
 ├── docs/
 │   ├── standards/    # The rules: context, modeling, security, apps, audits, verification, process...
 │   ├── adr/          # Architecture decision records
+│   ├── learning/     # Study guide: concept, source, place in the repo, exercise
 │   └── lessons-learned.md
 ├── tools/            # Repo checks, catalog collector, leak, personal-data and push guards, prompt hashes, MCP env wrapper, git hooks
 ├── WORKSPACE.md      # Where work lives, and the project index

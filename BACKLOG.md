@@ -15,6 +15,9 @@ Pending items that must not get lost between sessions. Never delete a line: move
 - Host the web chat app when a host and a key exist (ADR-0022).
 - Pin the AI security review action to a commit, add the secret, then switch the pipeline on (docs/standards/security-review-pipeline.md).
 - Decide whether question text may be kept for usage analysis (memory/query-history.README.md).
+- GTM engineering: buying signals, with rules, fictional data, a gold priority table and a skill.
+- GTM engineering: waterfall enrichment with simulated providers, tracking cost, source and quality of each value.
+- Retrieval: add paraphrased questions to the eval set (a first try of 14 reached Hit@3 0.64), then compare the whole context in the prompt, synonyms and hybrid search (ADR-0007).
 
 ## Done
 

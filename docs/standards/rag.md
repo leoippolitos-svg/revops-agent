@@ -33,4 +33,4 @@ Just in time: the agent first sees the index (`context/index.yaml`) and catalog 
 | MRR | How high the expected document ranks | ≥ 0.75 |
 | Router accuracy | Question sent to the right intent | ≥ 0.90 |
 
-The eval set has around 40 questions, each with its expected document and intent, in `evals/`. A PR that lowers a metric must explain why.
+The eval set has 54 questions, each with its expected document and intent, in `evals/`. A PR that lowers a metric must explain why.
