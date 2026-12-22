@@ -39,6 +39,16 @@ connectors:
     consumers: [pipeline]
     owner: Finance
 
+  - id: account-signals
+    system: Buying signal provider (job boards and company news)
+    status: simulated
+    access: read
+    scopes: [company-level events, no person names]
+    auth: API key (documented only)
+    consumers: [pipeline]
+    owner: RevOps
+    note: files written by generator/signals.py; no real provider is connected
+
   - id: google-workspace
     system: Google Sheets and Drive
     status: documented

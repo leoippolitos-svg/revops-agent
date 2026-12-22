@@ -162,6 +162,15 @@ A monthly forum that turns the numbers into one diagnosis and a few decisions. I
 - **Plan outcomes, not outputs.** Each initiative names the business number it should move. Launching is not done when the task closes; it is done when behaviour changes, so measure the result after launch (section 12).
 - **Few at a time:** no more than three main initiatives per quarter, and pause an initiative as soon as it has lost its reason, instead of finishing it by inertia.
 
+## 17. Buying signals
+
+- **Two questions, kept apart:** fit says whether a company could succeed as a customer; a signal says why to talk now. A strong signal never rescues a bad fit, and a good fit with no signal can wait.
+- **Every signal expires.** Set a window by the meaning of the event, count it from the day it happened, and let expiry change the action, not delete the record.
+- **Start with what you own:** forms, lost deals and tickets come before bought data, because they are cheaper and already tied to a company.
+- **Bands before weights.** Vendors publish multiplied scores with half-lives; those numbers are defaults, not evidence. Use bands a person can explain until there are enough closed cases to calibrate (section 5).
+- **Decide who acts before ranking.** A customer, a company with an open deal and a prospect showing the same signal belong to three different people.
+- **Judge a signal by lift:** the share of companies that opened a deal with it against those without it, with the counts. No difference, no signal.
+
 ## Appendix: BI modelling traps
 
 A slicer on the wrong date table inflates instead of zeroing; iterate by year-month, not month number; trim keys when matching across systems; a status filter inside the query hides records that changed status, so filter in the visual; a card can be a snapshot while the chart is year-to-date, so label which; never put an API token in a report's query.

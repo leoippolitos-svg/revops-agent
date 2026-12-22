@@ -9,6 +9,7 @@ nightly export of the source systems. Snapshots go into data/raw/as_of=<date>/
     marketing/campaigns.csv, form_submissions.csv
     billing/subscriptions.csv, invoices.csv, payments.csv
     cs/onboarding_milestones.csv, health_scores.csv, tickets.csv
+    signals/account_signals.csv
 
 and, once, next to the snapshot folders:
 
@@ -35,6 +36,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import billing_cs  # sits next to this file; Python finds it because we run the script from here
+import signals
 
 # Simulated "today" is fixed on purpose. If we used the real date, the same seed
 # would produce different files on different days, and tests would break.
@@ -380,6 +382,8 @@ EXISTS_FROM = {
     "cs/onboarding_milestones": "reached_at",
     "cs/health_scores": "scored_at",
     "cs/tickets": "opened_at",
+    # The day the provider noticed the event: before it, nobody could have known.
+    "signals/account_signals": "detected_at",
 }
 # Static tables: they exist from day one.
 STATIC_TABLES = ["crm/owners"]
@@ -402,6 +406,7 @@ def build_world(seed: int) -> tuple[dict[str, list[dict]], list[dict]]:
     crm_rng = random.Random(f"{seed}:crm-marketing")
     billing_rng = random.Random(f"{seed}:billing-cs")
     issue_rng = random.Random(f"{seed}:issues")
+    signal_rng = random.Random(f"{seed}:signals")
 
     owners = make_owners(rng)
     companies = make_companies(rng, owners)
@@ -420,6 +425,8 @@ def build_world(seed: int) -> tuple[dict[str, list[dict]], list[dict]]:
     health_scores = billing_cs.make_health_scores(billing_rng, subscriptions)
     tickets = billing_cs.make_tickets(billing_rng, subscriptions)
 
+    account_signals = signals.make_account_signals(signal_rng, companies)
+
     issues = inject_issues(issue_rng, companies, contacts, deals, history, submissions, subscriptions)
 
     tables = {
@@ -436,6 +443,7 @@ def build_world(seed: int) -> tuple[dict[str, list[dict]], list[dict]]:
         "cs/onboarding_milestones": milestones,
         "cs/health_scores": health_scores,
         "cs/tickets": tickets,
+        "signals/account_signals": account_signals,
     }
     return tables, issues
 

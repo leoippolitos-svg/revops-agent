@@ -18,3 +18,4 @@ sources:
       - name: cs_onboarding_milestones
       - name: cs_health_scores
       - name: cs_tickets
+      - name: signals_account_signals

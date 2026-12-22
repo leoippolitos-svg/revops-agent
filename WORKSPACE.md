@@ -22,6 +22,6 @@ A stable fact goes to `context/`; the story of how it was found goes to the proj
 | [revops-agent](projects/revops-agent/README.md) | app | RevOps lead | locally, tests only | built, never run with a real model |
 | [funnel-review](projects/funnel-review/README.md) | automation | RevOps lead | locally, not scheduled | built, assumptions waiting on the owner |
 | [gtm-playbook](projects/gtm-playbook/README.md) | context | RevOps lead | context and skills, nothing scheduled | built 2026-12-19; assumptions waiting on the owner |
-| [gtm-engineering](projects/gtm-engineering/README.md) | context | RevOps lead | context, gold models and skills, nothing scheduled | in progress; study guide built 2026-12-22 |
+| [gtm-engineering](projects/gtm-engineering/README.md) | context | RevOps lead | context, gold models and skills, nothing scheduled | in progress; study guide and buying signals built 2026-12-22, windows waiting on the owner |
 
 New project: copy `projects/_template/` to `projects/<short-name>/`, fill both files, and add a row here in the same pull request.

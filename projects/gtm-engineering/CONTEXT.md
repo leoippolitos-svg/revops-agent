@@ -1,11 +1,24 @@
 # GTM engineering: context
 
 ## Summary
-The study guide is built. Buying signals come next, then waterfall enrichment and retrieval on paraphrased questions. All of it is advice for people: nothing sends a message or writes to the CRM.
+The study guide and the buying signals are built. Waterfall enrichment and retrieval on paraphrased questions are planned, not started. All of it is advice for people: nothing sends a message or writes to the CRM.
 
 ## Session history
 
 Newest first. One digest per session, in the format of the `session-closing` context document.
+
+- **Digest, date:** 2026-12-22 (second)
+- **Context:** second piece of the project, buying signals.
+- **What was done:** wrote the rules, a simulated signal provider, the silver and gold models, the agent skill and the eval cases.
+- **Result:** on the data of 2026-01-24, 198 of 309 company records are prospects; 13 of them are in `now`, 19 in `next`, 112 in `watch` and 54 outside the profile. The router used to refuse questions about buying signals as "not about revenue"; it now accepts them.
+- **Decision:**
+  - Bands and an order, not a multiplied score: there is no history to calibrate weights on.
+  - The window counts from the event, not from its detection.
+  - A won deal with no subscription yet counts as a customer, so an SDR never contacts it.
+  - The windows and strengths are assumptions, so the document stays draft.
+- **Open items:** the owner confirms the windows and strengths; the lift of each signal is not measured yet; opt-outs are not in the data.
+- **Where the detail is:** `context/rules/buying-signals.md`, `records/2026-12-22-buying-signals.md`.
+- **Catalog:** nothing runs.
 
 - **Digest, date:** 2026-12-22
 - **Context:** the owner collected short videos about AI engineering projects and asked for GTM engineering content in the repository, to learn it and to show it.

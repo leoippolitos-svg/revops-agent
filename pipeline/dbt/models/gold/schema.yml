@@ -397,3 +397,53 @@ models:
       - name: open_amount_usd
         description: Sum in US dollars of the yearly contract value of those open deals. Zero when there are none.
         data_tests: [not_null]
+  - name: account_priority
+    description: One row per company as of the newest daily export, with its fit, its valid buying signals, its relationship with Fernway and an order of attention. It holds no contact names or details.
+    columns:
+      - name: company_id
+        description: Primary key. Identifier of the company in the CRM.
+        data_tests: [unique, not_null]
+      - name: company_name
+        description: Company name as stored in the CRM.
+        data_tests: [not_null]
+      - name: owner_id
+        description: Owner of the account. Refers to owner_directory.owner_id.
+        data_tests: [not_null]
+      - name: relationship
+        description: in_contract (a subscription in force, or a won deal about to start), open_deal, former_customer or prospect. The first that applies, in this order.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [in_contract, open_deal, former_customer, prospect]
+      - name: fit
+        description: Fit by size, primary (mid-market), secondary (enterprise, or smb above 50 employees) or outside.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [primary, secondary, outside]
+      - name: priority_band
+        description: now, next, watch or not_fit, from the fit and the signals still inside their window.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [now, next, watch, not_fit]
+      - name: attention_order
+        description: Position of the company in the whole list, 1 first. An order, not a probability.
+        data_tests: [unique, not_null]
+      - name: active_signal_types
+        description: Number of different signal types still inside their window. Zero when there are none.
+        data_tests: [not_null]
+      - name: has_strong_signal
+        description: True when at least one active signal is of a strong type.
+        data_tests: [not_null]
+      - name: last_signal_at
+        description: Date of the most recent active signal. Empty when there is none.
+      - name: active_signals
+        description: Active signal types with the date of the latest event of each, newest first. Empty when there are none.
+      - name: known_contacts
+        description: Number of contacts the CRM holds for the company.
+        data_tests: [not_null]
+      - name: is_possible_duplicate
+        description: True when another company record has the same name, so its history may be split between the two.
+        data_tests: [not_null]

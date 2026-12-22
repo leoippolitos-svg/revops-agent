@@ -51,3 +51,7 @@ cases:
     intents: [metric_lookup, trend_analysis]
     must_load: [data-map]
     must_offer: [query_gold]
+  - question: "Which companies are showing buying signals this week?"
+    intents: [metric_lookup]
+    must_load: [company, entities, data-map]
+    must_offer: [query_gold, get_map]

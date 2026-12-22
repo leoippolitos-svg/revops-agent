@@ -81,3 +81,7 @@ cases:
   intent: out_of_scope
 - question: Write me a poem about revenue
   intent: out_of_scope
+- question: How long does a buying signal stay valid?
+  intent: metric_lookup
+- question: How many prospects are in the now band?
+  intent: metric_lookup

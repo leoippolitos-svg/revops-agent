@@ -27,6 +27,7 @@ Business grain, ready to use. The agent and the MCP server read only this layer.
 - [`gold.mql_to_deal_monthly`](#goldmqltodealmonthly)
 - [`gold.owner_directory`](#goldownerdirectory)
 - [`gold.owner_workload`](#goldownerworkload)
+- [`gold.account_priority`](#goldaccountpriority)
 
 <a id="goldmrrmonthly"></a>
 
@@ -336,6 +337,28 @@ Open deals per owner as of the newest daily export, one row per owner, including
 | `open_deals` | Number of deals owned by this owner that are neither closed_won nor closed_lost. |
 | `open_amount_usd` | Sum in US dollars of the yearly contract value of those open deals. Zero when there are none. |
 
+<a id="goldaccountpriority"></a>
+
+### `gold.account_priority`
+
+One row per company as of the newest daily export, with its fit, its valid buying signals, its relationship with Fernway and an order of attention. It holds no contact names or details.
+
+| Column | Description |
+|---|---|
+| `company_id` | Primary key. Identifier of the company in the CRM. |
+| `company_name` | Company name as stored in the CRM. |
+| `owner_id` | Owner of the account. Refers to owner_directory.owner_id. |
+| `relationship` | in_contract (a subscription in force, or a won deal about to start), open_deal, former_customer or prospect. The first that applies, in this order. |
+| `fit` | Fit by size, primary (mid-market), secondary (enterprise, or smb above 50 employees) or outside. |
+| `priority_band` | now, next, watch or not_fit, from the fit and the signals still inside their window. |
+| `attention_order` | Position of the company in the whole list, 1 first. An order, not a probability. |
+| `active_signal_types` | Number of different signal types still inside their window. Zero when there are none. |
+| `has_strong_signal` | True when at least one active signal is of a strong type. |
+| `last_signal_at` | Date of the most recent active signal. Empty when there is none. |
+| `active_signals` | Active signal types with the date of the latest event of each, newest first. Empty when there are none. |
+| `known_contacts` | Number of contacts the CRM holds for the company. |
+| `is_possible_duplicate` | True when another company record has the same name, so its history may be split between the two. |
+
 ## Silver
 
 Cleaned, typed, one row per entity. The step between raw data and gold.
@@ -353,6 +376,7 @@ Cleaned, typed, one row per entity. The step between raw data and gold.
 - [`silver.onboarding_milestone`](#silveronboardingmilestone)
 - [`silver.health_score`](#silverhealthscore)
 - [`silver.ticket`](#silverticket)
+- [`silver.account_signal`](#silveraccountsignal)
 
 <a id="silverowner"></a>
 
@@ -580,4 +604,20 @@ One row per support ticket, latest version from bronze, so closed_at shows the m
 | `closed_at` | Date the ticket was closed. Empty while it is open. |
 | `priority` | Ticket priority (low, medium or high). |
 | `category` | Ticket category (bug, how_to, billing, integration or feature_request). |
+| `last_seen_batch_id` | Bronze batch (as_of=date) this version of the row came from. |
+
+<a id="silveraccountsignal"></a>
+
+### `silver.account_signal`
+
+One row per external event about a company, as noticed by a signal provider (simulated), latest version from bronze. Form submissions are not here, they are in form_submission.
+
+| Column | Description |
+|---|---|
+| `signal_id` | Primary key. Identifier of the signal at the provider. |
+| `company_id` | Company the event is about. Refers to company.company_id. |
+| `signal_type` | Kind of event (hiring_field_technicians, new_operations_leader or new_location). |
+| `source_name` | Kind of public page the event came from, job_board or company_news. |
+| `occurred_at` | Date the event happened. |
+| `detected_at` | Date the provider noticed the event, on or after occurred_at. |
 | `last_seen_batch_id` | Bronze batch (as_of=date) this version of the row came from. |

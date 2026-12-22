@@ -338,3 +338,34 @@ models:
         description: Ticket category (bug, how_to, billing, integration or feature_request).
       - name: last_seen_batch_id
         description: Bronze batch (as_of=date) this version of the row came from.
+
+  - name: account_signal
+    description: One row per external event about a company, as noticed by a signal provider (simulated), latest version from bronze. Form submissions are not here, they are in form_submission.
+    columns:
+      - name: signal_id
+        description: Primary key. Identifier of the signal at the provider.
+        data_tests: [unique, not_null]
+      - name: company_id
+        description: Company the event is about. Refers to company.company_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('company')
+                field: company_id
+      - name: signal_type
+        description: Kind of event (hiring_field_technicians, new_operations_leader or new_location).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [hiring_field_technicians, new_operations_leader, new_location]
+      - name: source_name
+        description: Kind of public page the event came from, job_board or company_news.
+      - name: occurred_at
+        description: Date the event happened.
+        data_tests: [not_null]
+      - name: detected_at
+        description: Date the provider noticed the event, on or after occurred_at.
+        data_tests: [not_null]
+      - name: last_seen_batch_id
+        description: Bronze batch (as_of=date) this version of the row came from.

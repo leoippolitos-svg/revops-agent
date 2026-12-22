@@ -26,7 +26,7 @@ DOMAIN = re.compile(
     r"\b(mrr|arr|revenue|customers?|deals?|funnel|mqls?|leads?|stages?|conversion|churn\w*|"
     r"subscriptions?|pipeline|compan(?:y|ies)|accounts?|win|winning|proposals?|discovery|"
     r"negotiation|qualif\w+|invoices?|billing|reports?|catalog|flags?|sdr|sales|owners?|quota|"
-    r"customer success|enterprise|marketing|onboarding|business)\b", re.I)
+    r"buying signals?|prospects?|customer success|enterprise|marketing|onboarding|business)\b", re.I)
 
 # Each rule is (intent, why, pattern), tried in this order: the first match wins. Writing
 # and off-topic requests go first, so "send the report" is refused before it is a report.
