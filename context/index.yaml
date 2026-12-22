@@ -65,7 +65,7 @@ documents:
   - {id: report-revenue-snapshot, kind: report, path: reports/report-revenue-snapshot.md, status: canonical, summary: "How every number on the revenue snapshot page is computed"}
   - {id: benchmarks, kind: benchmark, path: reports/benchmarks.md, status: draft, summary: "External benchmarks, placeholders until sourced"}
   - {id: icp, kind: rule, path: rules/icp.md, status: draft, summary: "Ideal customer profile and anti-profile"}
-  - {id: buying-signals, kind: rule, path: rules/buying-signals.md, status: draft, summary: "Which events are a reason to contact a company, for how long, and who acts"}
+  - {id: buying-signals, kind: rule, path: rules/buying-signals.md, status: canonical, summary: "Which events are a reason to contact a company, for how long, and who acts"}
   - {id: writeback-rules, kind: rule, path: rules/writeback-rules.md, status: canonical, summary: "The only fields automations may write, and the controls they need"}
   - {id: apps, kind: inventory, path: rules/apps.md, status: canonical, summary: "Internal apps and what each computes"}
   - {id: agent-security, kind: rule, path: rules/agent-security.md, status: canonical, summary: "What the agent may answer, for whom, and what it refuses"}

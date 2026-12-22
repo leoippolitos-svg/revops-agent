@@ -15,12 +15,13 @@ Pending items that must not get lost between sessions. Never delete a line: move
 - Host the web chat app when a host and a key exist (ADR-0022).
 - Pin the AI security review action to a commit, add the secret, then switch the pipeline on (docs/standards/security-review-pipeline.md).
 - Decide whether question text may be kept for usage analysis (memory/query-history.README.md).
-- GTM engineering: confirm the signal windows and strengths, then measure the lift of each signal (deals opened within 90 days, with and without it).
+- GTM engineering: measure the lift of each signal (deals opened within 90 days, with and without it).
 - GTM engineering: waterfall enrichment with simulated providers, tracking cost, source and quality of each value.
 - Retrieval: add paraphrased questions to the eval set (a first try of 14 reached Hit@3 0.64), then compare the whole context in the prompt, synonyms and hybrid search (ADR-0007).
 
 ## Done
 
+- 2026-12-22: GTM engineering: signal windows and strengths confirmed by the owner, `buying-signals` is canonical (#84).
 - 2026-12-22: GTM engineering: buying signals, with rules, fictional data, a gold priority table and a skill (#83).
 - 2026-12-19: GTM playbook built: journey, business review, journey gold table, capacity planning, qualitative ICP, RICE (#76 to #81).
 - 2026-10-31: gold models for cost per MQL, MQL to deal, health band, tickets and time to go-live.

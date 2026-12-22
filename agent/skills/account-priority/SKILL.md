@@ -14,7 +14,7 @@ Rules: the `buying-signals` context document. Table: `gold.account_priority`.
 3. Keep the bands `now` and `next`, ordered by `attention_order`. Show at most ten, with the real total next to it.
 4. For each company give the reason in words from `active_signals`: which event and its date. Name its owner with the map tool.
 5. Set apart, never drop in silence: possible duplicates (check before contact) and companies with no known contact (find one first).
-6. Say it is an order of attention, not a probability, and that the windows are assumptions still to be tested.
+6. Say it is an order of attention, not a probability, and that the windows are approved starting values, not yet tested against results.
 7. End with what a person does next. Do not write or send the message: a draft follows the `prospecting` rules in its own automation.
 
 ## Example
