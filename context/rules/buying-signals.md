@@ -48,6 +48,7 @@ A signal is a dated event about a company. It is active from the day it happened
 | `former_customer` | the account owner decides | read why it left before any contact |
 
 - A company flagged in [[gold.account_priority.is_possible_duplicate]] is checked before contact: its other record may be a customer.
+- A deal with no company in the CRM ([[gold.data_quality_snapshot.deals_without_company]]) cannot be matched, so its company can look like a prospect. The SDR checks the CRM for an open deal before the first contact.
 - A company with no known contact needs one found first, see [[gold.account_priority.known_contacts]].
 - A person decides every contact. Nothing is sent, assigned or written to the CRM from this list.
 - Opt-outs are not in the data, so the SDR checks them in the CRM before any contact.
